@@ -142,10 +142,10 @@ starwars |>
 #> #   vehicles <list>, starships <list>
 
 starwars |>
-  group_by(species) |>
   summarise(
     n = n(),
-    mass = mean(mass, na.rm = TRUE)
+    mass = mean(mass, na.rm = TRUE),
+    .by = species
   ) |>
   filter(
     n > 1,
